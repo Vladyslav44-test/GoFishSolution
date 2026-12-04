@@ -7,7 +7,7 @@ namespace GoFish
 {
     public class Deck : ObservableCollection<Card>
     {
-        private static Random random = Player.Random;
+        private static Random random = new Random();
         public Deck()
         {
             Reset();
