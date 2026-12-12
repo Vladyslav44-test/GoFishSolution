@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GoFish/GoFish.csproj" />
+  <Project Path="GoFishTests/GoFishTests.csproj" />
+</Solution>
