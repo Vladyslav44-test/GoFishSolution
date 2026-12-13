@@ -34,7 +34,7 @@ namespace GoFish
         /// <summary>
         /// Returns the current status of the player: the number of cards and books
         /// </summary>
-        public string Status => throw new NotImplementedException();
+        public string Status => $"{Name} has {hand.Count()} card{S(hand.Count())} and {books.Count()} book{S(books.Count())}";
 
         /// <summary>
         /// Constructor to create a player
@@ -59,7 +59,10 @@ namespace GoFish
         /// <param name="stock">Stock to get the next hand from</param>
         public void GetNextHand(Deck stock)
         {
-            throw new NotImplementedException();
+            while ((stock.Count() > 0) && (hand.Count() < 5))
+            {
+                hand.Add(stock.Deal(0));
+            }
         }
 
         /// <summary>
@@ -70,7 +73,10 @@ namespace GoFish
         /// <returns>The cards that were pulled out of the other player's hand</returns>
         public IEnumerable<Card> DoYouHaveAny(Values value, Deck stock)
         {
-            throw new NotImplementedException();
+            IOrderedEnumerable<Card> matchingCards = hand.Where(card => card.Value == value).OrderBy(card => card.Suit);
+            hand = hand.Where(card => card.Value != value).ToList();
+            if (hand.Count() == 0) GetNextHand(stock);
+            return matchingCards;
         }
 
         /// <summary>
@@ -79,7 +85,11 @@ namespace GoFish
         /// <param name="cards">Cards from the other player to add</param>
         public void AddCardsAndPullOutBooks(IEnumerable<Card> cards)
         {
-            throw new NotImplementedException();
+            hand.AddRange(cards);
+            IEnumerable<Values> matchingBooks = hand.GroupBy(card => card.Value).Where(group => group.Count() == 4).Select(group => group.Key);
+            books.AddRange(matchingBooks);
+            books.Sort();
+            hand = hand.Where(card => !books.Contains(card.Value)).ToList();
         }
 
         /// <summary>
@@ -88,14 +98,14 @@ namespace GoFish
         /// <param name="stock">Stock to draw a card from</param>
         public void DrawCard(Deck stock)
         {
-            throw new NotImplementedException();
+            if (stock.Count() > 0) AddCardsAndPullOutBooks(new List<Card>() { stock.Deal(0) });
         }
 
         /// <summary>
         /// Gets a random value from the player's hand
         /// </summary>
         /// <returns>The value of a randomly selected card in the player's hand</returns>
-        public Values RandomValueFromHand() => throw new NotImplementedException();
+        public Values RandomValueFromHand() => hand.OrderBy(card => card.Value).Select(card => card.Value).Skip(Random.Next(hand.Count())).First();
 
         public override string ToString() => Name;
     }

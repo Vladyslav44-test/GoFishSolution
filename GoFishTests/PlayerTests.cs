@@ -77,6 +77,19 @@ namespace GoFishTests
             player.DrawCard(new Deck());
             Assert.AreEqual(1, player.Hand.Count());
             Assert.AreEqual("Ace of Diamonds", player.Hand.First().ToString());
+            IEnumerable<Card> cards = new List<Card>()
+            {
+                new Card(Values.Ace, Suits.Clubs),
+                new Card(Values.Ace, Suits.Hearts),
+                new Card(Values.Ace, Suits.Spades),
+            };
+            player = new Player("Owen", cards);
+            Assert.AreEqual(0, player.Books.Count());
+            player.DrawCard(new Deck());
+            Assert.AreEqual(0, player.Hand.Count());
+            Assert.AreEqual(1, player.Books.Count());
+            CollectionAssert.AreEqual(new List<Values>() { Values.Ace, }, player.Books.ToList());
+            Assert.AreEqual("Owen has 0 cards and 1 book", player.Status);
         }
 
         [TestMethod]
