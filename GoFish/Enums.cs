@@ -25,7 +25,7 @@ namespace GoFish
         Nine = 9,
         Ten = 10,
         Jack = 11,
-        Quenn = 12,
+        Queen = 12,
         King = 13
     }
 }
