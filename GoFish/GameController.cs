@@ -23,7 +23,8 @@ namespace GoFish
         /// <param name="computerPlayerNames">Names of the computer players</param>
         public GameController(string humanPlayerName, IEnumerable<string> computerPlayerNames)
         {
-            throw new NotImplementedException();
+            gameState = new GameState(humanPlayerName, computerPlayerNames, new Deck().Shuffle());
+            Status = $"Starting a new game with players {string.Join(", ", gameState.Players)}";
         }
 
         /// <summary>
@@ -33,7 +34,13 @@ namespace GoFish
         /// <param name="valueToAskFor">The value of the card the human is asking for</param>
         public void NextRound(Player playertoAsk, Values valueToAskFor)
         {
-            throw new NotImplementedException();
+            Status = gameState.PlayRound(HumanPlayer, playertoAsk, valueToAskFor, gameState.Stock) + Environment.NewLine;
+            ComputerPlayersPlayNextRound();
+            foreach (Player player in gameState.Players)
+            {
+                Status += player.Status + Environment.NewLine;
+            }
+            Status += $"The stock has {gameState.Stock.Count()} card{Player.S(gameState.Stock.Count())}" + Environment.NewLine + gameState.CheckForWinner();
         }
 
         /// <summary>
@@ -41,7 +48,16 @@ namespace GoFish
         /// </summary>
         private void ComputerPlayersPlayNextRound()
         {
-            throw new NotImplementedException();
+            IEnumerable<Player> computerPlayersWithCards;
+            do
+            {
+                computerPlayersWithCards = Opponents.Where(player => player.Hand.Count() > 0);
+                foreach (Player computerPlayer in computerPlayersWithCards)
+                {
+                    Status += gameState.PlayRound(computerPlayer, gameState.RandomPlayer(computerPlayer), computerPlayer.RandomValueFromHand(), gameState.Stock)
+                        + Environment.NewLine;
+                }
+            } while ((HumanPlayer.Hand.Count() == 0) && (computerPlayersWithCards.Count() > 0));
         }
 
         /// <summary>
@@ -49,7 +65,8 @@ namespace GoFish
         /// </summary>
         public void NewGame()
         {
-            throw new NotImplementedException();
+            gameState = new GameState(HumanPlayer.Name, Opponents.Select(player => player.Name), new Deck().Shuffle());
+            Status = "Starting a new game";
         }
     }
 }

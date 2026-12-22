@@ -9,15 +9,10 @@ namespace GoFishTests
     [TestClass]
     public class GameControllerTests
     {
-        [TestInitialize]
-        public void Initialize()
-        {
-            Player.Random = new MockRandom() { ValueToReturn = 0 };
-        }
-
         [TestMethod]
         public void TestConstructor()
         {
+            Player.Random = new MockRandom() { ValueToReturn = 0 };
             GameController gameController = new GameController("Human", new List<string>() { "Player1", "Player2", "Player3", });
             Assert.AreEqual("Starting a new game with players Human, Player1, Player2, Player3", gameController.Status);
         }
@@ -25,6 +20,7 @@ namespace GoFishTests
         [TestMethod]
         public void TestNextRound()
         {
+            Player.Random = new MockRandom() { ValueToReturn = 0 };
             GameController gameController = new GameController("Owen", new List<string>() { "Brittney", });
             gameController.NextRound(gameController.Opponents.First(), Values.Six);
             Assert.AreEqual("Owen asked Brittney for Sixes" +
