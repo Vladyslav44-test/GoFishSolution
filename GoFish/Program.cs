@@ -22,7 +22,7 @@ namespace GoFish
             int opponentsCount;
             while ((!int.TryParse(Console.ReadKey().KeyChar.ToString(), out opponentsCount)) || (opponentsCount < 1) || (opponentsCount > 4))
             {
-                Console.WriteLine("Please enter a number from 1 to 4: ");
+                Console.Write(Environment.NewLine + "Please enter a number from 1 to 4: ");
             }
             List<string> opponentsNames = new List<string>();
             for (int i = 0; i < opponentsCount; i++) opponentsNames.Add($"Computer #{i + 1}");
@@ -58,7 +58,7 @@ namespace GoFish
         private static Values PromptForAValue()
         {
             Console.WriteLine("Your hand:");
-            foreach (Card card in gameController.HumanPlayer.Hand)
+            foreach (Card card in gameController.HumanPlayer.Hand.OrderBy(card => card.Suit).OrderBy(card => card.Value))
             {
                 Console.WriteLine(card);
             }
