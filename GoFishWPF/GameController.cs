@@ -1,0 +1,73 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Linq;
+using GoFish;
+
+namespace GoFishWPF
+{
+    public class GameController
+    {
+        public static Random Random = new Random();
+
+        private GameState gameState;
+        public bool GameOver { get { return gameState.GameOver; } }
+        public Player HumanPlayer { get { return gameState.HumanPlayer; } }
+        public IEnumerable<Player> Opponents { get { return gameState.Opponents; } }
+
+        public string Status { get;  private set; }
+
+        /// <summary>
+        /// Constructs a new GameController
+        /// </summary>
+        /// <param name="humanPlayerName">Name of the human player</param>
+        /// <param name="computerPlayerNames">Names of the computer players</param>
+        public GameController(string humanPlayerName, IEnumerable<string> computerPlayerNames)
+        {
+            gameState = new GameState(humanPlayerName, computerPlayerNames, new Deck().Shuffle());
+            Status = $"Starting a new game with players {string.Join(", ", gameState.Players)}";
+        }
+
+        /// <summary>
+        /// Plays the next round, ending the game if everyone ran out of cards
+        /// </summary>
+        /// <param name="playertoAsk">Which player the human is asking for a card</param>
+        /// <param name="valueToAskFor">The value of the card the human is asking for</param>
+        public void NextRound(Player playertoAsk, Values valueToAskFor)
+        {
+            Status = gameState.PlayRound(HumanPlayer, playertoAsk, valueToAskFor, gameState.Stock) + Environment.NewLine;
+            ComputerPlayersPlayNextRound();
+            foreach (Player player in gameState.Players)
+            {
+                Status += player.Status + Environment.NewLine;
+            }
+            Status += $"The stock has {gameState.Stock.Count()} card{Player.S(gameState.Stock.Count())}" + Environment.NewLine + gameState.CheckForWinner();
+        }
+
+        /// <summary>
+        /// All of the computer players that have cards play the next round. If the human is out of cards, then the deck is depleted and they play out the rest of the game
+        /// </summary>
+        private void ComputerPlayersPlayNextRound()
+        {
+            IEnumerable<Player> computerPlayersWithCards;
+            do
+            {
+                computerPlayersWithCards = Opponents.Where(player => player.Hand.Count() > 0);
+                foreach (Player computerPlayer in computerPlayersWithCards)
+                {
+                    Status += gameState.PlayRound(computerPlayer, gameState.RandomPlayer(computerPlayer), computerPlayer.RandomValueFromHand(), gameState.Stock)
+                        + Environment.NewLine;
+                }
+            } while ((HumanPlayer.Hand.Count() == 0) && (computerPlayersWithCards.Count() > 0));
+        }
+
+        /// <summary>
+        /// Starts a new game with the same player names
+        /// </summary>
+        public void NewGame()
+        {
+            gameState = new GameState(HumanPlayer.Name, Opponents.Select(player => player.Name), new Deck().Shuffle());
+            Status = "Starting a new game";
+        }
+    }
+}

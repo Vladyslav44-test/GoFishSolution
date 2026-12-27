@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="GoFish/GoFish.csproj" />
   <Project Path="GoFishTests/GoFishTests.csproj" />
+  <Project Path="GoFishWPF/GoFishWPF.csproj" Id="872a421f-e23f-4183-9608-c0e3568eead8" />
 </Solution>
