@@ -22,10 +22,12 @@ namespace GoFishWPF
         /// </summary>
         /// <param name="humanPlayerName">Name of the human player</param>
         /// <param name="computerPlayerNames">Names of the computer players</param>
-        public GameController(string humanPlayerName, IEnumerable<string> computerPlayerNames)
+        /// <param name="gameOver">Initial value for GameOver property</param>
+        public GameController(string humanPlayerName, IEnumerable<string> computerPlayerNames, bool gameOver)
         {
             gameState = new GameState(humanPlayerName, computerPlayerNames, new Deck().Shuffle());
             Status = $"Starting a new game with players {string.Join(", ", gameState.Players)}";
+            gameState.GameOver = gameOver;
         }
 
         /// <summary>
@@ -59,15 +61,6 @@ namespace GoFishWPF
                         + Environment.NewLine;
                 }
             } while ((HumanPlayer.Hand.Count() == 0) && (computerPlayersWithCards.Count() > 0));
-        }
-
-        /// <summary>
-        /// Starts a new game with the same player names
-        /// </summary>
-        public void NewGame()
-        {
-            gameState = new GameState(HumanPlayer.Name, Opponents.Select(player => player.Name), new Deck().Shuffle());
-            Status = "Starting a new game";
         }
     }
 }
