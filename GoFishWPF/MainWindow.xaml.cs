@@ -22,6 +22,7 @@ namespace GoFishWPF
         {
             if (!gameController.GameOver) SetCurrentMistakeMessage("The game isn't over yet.");
             else if ((nameTextBox.Text == null) || (nameTextBox.Text == "")) SetCurrentMistakeMessage("You didn't enter your name.");
+            else if ((numberOfOpponentsComboBox.Text == null) || (numberOfOpponentsComboBox.Text == "")) SetCurrentMistakeMessage("You didn't choose a number of opponents.");
             else
             {
                 List<string> opponentsNames = new List<string>();
@@ -41,6 +42,8 @@ namespace GoFishWPF
         private void playRoundButton_Click(object sender, RoutedEventArgs e)
         {
             if (gameController.GameOver) SetCurrentMistakeMessage("The new game hasn't started yet.");
+            else if (playerHandListBox.SelectedItem == null) SetCurrentMistakeMessage("You didn't choose a value from your hand to ask for.");
+            else if (opponentsListBox.SelectedItem == null) SetCurrentMistakeMessage("You didn't choose an opponent to ask.");
             else
             {
                 string choosedValueFromHand = playerHandListBox.SelectedItem.ToString().Split(' ').First();
