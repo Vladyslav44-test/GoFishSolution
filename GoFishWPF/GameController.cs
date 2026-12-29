@@ -26,8 +26,8 @@ namespace GoFishWPF
         public GameController(string humanPlayerName, IEnumerable<string> computerPlayerNames, bool gameOver)
         {
             gameState = new GameState(humanPlayerName, computerPlayerNames, new Deck().Shuffle());
-            Status = $"Starting a new game with players {string.Join(", ", gameState.Players)}";
             gameState.GameOver = gameOver;
+            Status = $"Starting a new game with players {string.Join(", ", gameState.Players)}";
         }
 
         /// <summary>

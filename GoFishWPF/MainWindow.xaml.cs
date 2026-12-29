@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Linq;
 using System.Windows;
 using GoFish;
 
@@ -13,6 +14,45 @@ namespace GoFishWPF
         {
             gameController = new GameController("Human", new List<string>() { "Computer #1" }, true);
             InitializeComponent();
+        }
+
+        private void SetCurrentMistakeMessage(string mistakeMessage) => mistakeMessageTextBlock.Text = "Current mistake message: " + mistakeMessage;
+
+        private void newGameButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!gameController.GameOver) SetCurrentMistakeMessage("The game isn't over yet.");
+            else if ((nameTextBox.Text == null) || (nameTextBox.Text == "")) SetCurrentMistakeMessage("You didn't enter your name.");
+            else
+            {
+                List<string> opponentsNames = new List<string>();
+                if (int.TryParse(numberOfOpponentsComboBox.Text, out int numberOfOpponents))
+                {
+                    for (int i = 1; i < numberOfOpponents + 1; i++) opponentsNames.Add("Computer #" + i);
+                }
+                gameController = new GameController(nameTextBox.Text, opponentsNames, false);
+                gameProgressTextBox.Text = gameController.Status;
+                playerHandListBox.Items.Clear();
+                foreach (Card card in gameController.HumanPlayer.Hand) playerHandListBox.Items.Add(card.ToString());
+                opponentsListBox.Items.Clear();
+                foreach (Player opponent in gameController.Opponents) opponentsListBox.Items.Add(opponent.Name);
+            }
+        }
+
+        private void playRoundButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (gameController.GameOver) SetCurrentMistakeMessage("The new game hasn't started yet.");
+            else
+            {
+                string choosedValueFromHand = playerHandListBox.SelectedItem.ToString().Split(' ').First();
+                if (Enum.TryParse(typeof(Values), choosedValueFromHand, out var valueFromHand))
+                {
+                    Player choosedOpponent = gameController.Opponents.Where(opponent => opponent.Name == opponentsListBox.SelectedItem.ToString()).First();
+                    gameController.NextRound(choosedOpponent, (Values)valueFromHand);
+                    gameProgressTextBox.Text = gameController.Status;
+                    playerHandListBox.Items.Clear();
+                    foreach (Card card in gameController.HumanPlayer.Hand) playerHandListBox.Items.Add(card.ToString());
+                }
+            }
         }
     }
 }
