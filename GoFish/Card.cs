@@ -8,7 +8,11 @@ namespace GoFish
     {
         public Values Value { get; private set; }
         public Suits Suit { get; private set; }
-        public string Name { get { return $"{Value} of {Suit}"; } }
+        public string Name { get
+            {
+                if (((int)Value > 1) && ((int)Value < 11)) return $"{(int)Value} of {Suit}";
+                else return $"{Value} of {Suit}";
+            } }
 
         public int CompareTo(Card other)
         {
@@ -20,9 +24,6 @@ namespace GoFish
             Value = value;
             Suit = suit;
         }
-        public override string ToString()
-        {
-            return Name;
-        }
+        public override string ToString() => Name;
     }
 }

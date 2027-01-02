@@ -14,8 +14,8 @@ namespace GoFishWPF
         public bool GameOver { get { return gameState.GameOver; } }
         public Player HumanPlayer { get { return gameState.HumanPlayer; } }
         public IEnumerable<Player> Opponents { get { return gameState.Opponents; } }
-
         public string Status { get;  private set; }
+        public string BooksHistory { get { return gameState.BooksHistory; } private set; }
 
         /// <summary>
         /// Constructs a new GameController

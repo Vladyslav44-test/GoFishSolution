@@ -10,6 +10,7 @@ namespace GoFishWPF
     public partial class MainWindow : Window
     {
         private GameController gameController;
+
         public MainWindow()
         {
             gameController = new GameController("Human", new List<string>() { "Computer #1" }, true);
@@ -32,8 +33,9 @@ namespace GoFishWPF
                 }
                 gameController = new GameController(nameTextBox.Text, opponentsNames, false);
                 gameProgressTextBox.Text = gameController.Status;
+                booksHistoryTextBox.Text = "";
                 playerHandListBox.Items.Clear();
-                foreach (Card card in gameController.HumanPlayer.Hand) playerHandListBox.Items.Add(card.ToString());
+                foreach (Card card in gameController.HumanPlayer.Hand.OrderBy(card => card.Value)) playerHandListBox.Items.Add(card.ToString());
                 opponentsListBox.Items.Clear();
                 foreach (Player opponent in gameController.Opponents) opponentsListBox.Items.Add(opponent.Name);
             }
@@ -53,7 +55,8 @@ namespace GoFishWPF
                     gameController.NextRound(choosedOpponent, (Values)valueFromHand);
                     gameProgressTextBox.Text = gameController.Status;
                     playerHandListBox.Items.Clear();
-                    foreach (Card card in gameController.HumanPlayer.Hand) playerHandListBox.Items.Add(card.ToString());
+                    foreach (Card card in gameController.HumanPlayer.Hand.OrderBy(card => card.Value)) playerHandListBox.Items.Add(card.ToString());
+                    booksHistoryTextBox.Text = gameController.BooksHistory;
                 }
             }
         }

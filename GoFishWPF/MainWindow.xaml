@@ -39,12 +39,19 @@
         <TextBlock x:Name="mistakeMessageTextBlock" HorizontalAlignment="Left" Grid.Row="2" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="20" 
                    FontFamily="Times New Roman" FontStyle="Italic" Height="46" Margin="20,0,0,0" Grid.ColumnSpan="2" Width="600" Text="Current mistake message:"/>
         <Label Grid.Column="1" Content="Game progress" HorizontalAlignment="Center" Margin="0,5,0,0" VerticalAlignment="Top" FontSize="22"/>
-        <TextBox x:Name="gameProgressTextBox" Grid.Column="1" TextWrapping="Wrap" Text="Welcome to the game of Go Fish!" IsReadOnly="True" FontFamily="Tahoma" FontSize="15" 
-                 Margin="20,50,20,20" Grid.RowSpan="2"/>
-        <Label Grid.Column="2" Content="Your hand" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="22"/>
-        <ListBox x:Name="playerHandListBox" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Width="150" Height="180"/>
-        <Label Grid.Column="2" Content="Opponents" HorizontalAlignment="Center" Margin="0,5,0,0" Grid.Row="1" VerticalAlignment="Top" FontSize="18"/>
-        <ListBox x:Name="opponentsListBox" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" Width="150" Height="105"/>
+        <TextBox x:Name="gameProgressTextBox" Grid.Column="1" TextWrapping="Wrap" Text="Welcome to the game of Go Fish!" 
+                 IsReadOnly="True" FontFamily="Tahoma" FontSize="15" Margin="20,50,20,10"/>
+        <Label Grid.Column="1" Content="Books History" HorizontalAlignment="Center" Grid.Row="1" VerticalAlignment="Top" Margin="0,5,0,0" FontSize="18"/>
+        <TextBox x:Name="booksHistoryTextBox" Grid.Column="1" Grid.Row="1" TextWrapping="Wrap" 
+                 FontSize="15" FontFamily="Tahoma" IsReadOnly="True" Margin="20,40,20,10"/>
+        <StackPanel Grid.Column="2">
+            <Label Content="Your hand" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="22"/>
+            <ListBox x:Name="playerHandListBox" MaxHeight="300"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Grid.Row="1">
+            <Label Content="Opponents" HorizontalAlignment="Center" Margin="0,5,0,0" VerticalAlignment="Top" FontSize="18"/>
+            <ListBox x:Name="opponentsListBox"/>
+        </StackPanel>
         <Button x:Name="playRoundButton" Grid.Column="2" Content="Ask for a cards" HorizontalAlignment="Center" Grid.Row="2" VerticalAlignment="Center" FontSize="16" 
                 FontFamily="Microsoft JhengHei" Click="playRoundButton_Click"/>
     </Grid>
